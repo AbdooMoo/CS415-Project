@@ -23,9 +23,9 @@ def get_settings() -> Settings:
     load_dotenv()
     return Settings(
         google_api_key=os.getenv("GOOGLE_API_KEY", "").strip(),
-        gemini_chat_model=os.getenv("GEMINI_CHAT_MODEL", "gemini-2.5-flash").strip(),
-        gemini_structurer_model=os.getenv("GEMINI_STRUCTURER_MODEL", "gemini-2.5-flash").strip(),
-        gemini_judge_model=os.getenv("GEMINI_JUDGE_MODEL", "gemini-2.5-flash").strip(),
+        gemini_chat_model=os.getenv("GEMINI_CHAT_MODEL", "gemini-3.8-flash").strip(),
+        gemini_structurer_model=os.getenv("GEMINI_STRUCTURER_MODEL", "gemini-3.8-flash").strip(),
+        gemini_judge_model=os.getenv("GEMINI_JUDGE_MODEL", "gemini-3.8-flash").strip(),
         gemini_embedding_model=os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001").strip(),
         mongodb_uri=os.getenv("MONGODB_URI", "").strip(),
         mongodb_db_name=os.getenv("MONGODB_DB_NAME", "youi").strip(),
