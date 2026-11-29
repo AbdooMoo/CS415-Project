@@ -27,6 +27,8 @@ def spec_structurer_node(state: YouIState) -> dict[str, Any]:
     llm = ChatGoogleGenerativeAI(
         model=settings.gemini_structurer_model,
         google_api_key=settings.google_api_key,
+        timeout=settings.gemini_timeout_seconds,
+        max_retries=settings.gemini_max_retries,
     ).with_structured_output(DesignSpec)
 
     prompt = SPEC_STRUCTURER_PROMPT_TEMPLATE.format(

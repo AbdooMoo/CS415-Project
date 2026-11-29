@@ -28,10 +28,14 @@ def run_cli() -> None:
             print(f"\nStarted new session: {thread_id}\n")
             continue
 
-        result = graph.invoke(
-            {"messages": [HumanMessage(content=user_input)]},
-            config={"configurable": {"thread_id": thread_id}},
-        )
+        try:
+            result = graph.invoke(
+                {"messages": [HumanMessage(content=user_input)]},
+                config={"configurable": {"thread_id": thread_id}},
+            )
+        except Exception as exc:
+            print(f"\n[Error] {type(exc).__name__}: {exc}\n")
+            continue
 
         print(f"\nYouI:\n{result.get('agent_output', '')}\n")
 

@@ -32,6 +32,8 @@ def discovery_agent_node(state: YouIState) -> dict[str, Any]:
     llm = ChatGoogleGenerativeAI(
         model=settings.gemini_chat_model,
         google_api_key=settings.google_api_key,
+        timeout=settings.gemini_timeout_seconds,
+        max_retries=settings.gemini_max_retries,
     )
 
     windowed_messages = trim_messages(
