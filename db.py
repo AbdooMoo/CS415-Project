@@ -26,19 +26,19 @@ def get_mongo_client() -> MongoClient[dict[str, Any]]:
 
 def get_database(client: MongoClient[dict[str, Any]] | None = None) -> Database[dict[str, Any]]:
     settings = get_settings()
-    active_client = client or get_mongo_client()
+    active_client = client if client is not None else get_mongo_client()
     return active_client[settings.mongodb_db_name]
 
 
 def get_specs_collection(database: Database[dict[str, Any]] | None = None) -> Collection[dict[str, Any]]:
     settings = get_settings()
-    active_db = database or get_database()
+    active_db = database if database is not None else get_database()
     return active_db[settings.mongodb_specs_collection]
 
 
 def get_vectors_collection(database: Database[dict[str, Any]] | None = None) -> Collection[dict[str, Any]]:
     settings = get_settings()
-    active_db = database or get_database()
+    active_db = database if database is not None else get_database()
     return active_db[settings.mongodb_vectors_collection]
 
 

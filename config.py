@@ -21,6 +21,14 @@ class Settings:
     mongodb_specs_collection: str
     mongodb_vectors_collection: str
     mongodb_vector_index_name: str
+    # Google OAuth / Docs
+    google_oauth_credentials_file: str
+    google_oauth_token_file: str
+    google_docs_folder_id: str
+    # ERPNext
+    erpnext_base_url: str
+    erpnext_api_key: str
+    erpnext_api_secret: str
 
 
 def get_settings() -> Settings:
@@ -38,4 +46,12 @@ def get_settings() -> Settings:
         mongodb_specs_collection=os.getenv("MONGODB_SPECS_COLLECTION", "design_specs").strip(),
         mongodb_vectors_collection=os.getenv("MONGODB_VECTORS_COLLECTION", "design_specs_vectors").strip(),
         mongodb_vector_index_name=os.getenv("MONGODB_VECTOR_INDEX_NAME", "youi_spec_vector_index").strip(),
+        # Google OAuth / Docs
+        google_oauth_credentials_file=os.getenv("GOOGLE_OAUTH_CREDENTIALS_FILE", "credentials.json").strip(),
+        google_oauth_token_file=os.getenv("GOOGLE_OAUTH_TOKEN_FILE", "token.json").strip(),
+        google_docs_folder_id=os.getenv("GOOGLE_DOCS_FOLDER_ID", "default").strip(),
+        # ERPNext
+        erpnext_base_url=os.getenv("ERPNEXT_BASE_URL", "").strip(),
+        erpnext_api_key=os.getenv("ERPNEXT_API_KEY", "").strip(),
+        erpnext_api_secret=os.getenv("ERPNEXT_API_SECRET", "").strip(),
     )
